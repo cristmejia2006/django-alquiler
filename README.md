@@ -349,3 +349,92 @@ Rúbrica simple (10 puntos):
 ## 15. Licencia y uso educativo
 
 Proyecto pensado para **uso educativo**. Si se publica, conviene aclarar versión de Python/Django y si `db.sqlite3` se ignora en Git (lo habitual).
+
+---
+
+## Entrega del Alumno
+
+- **Alumno:** Cristian Mejia
+- **Código:** 1604759
+- **Token de entrega:** 9BAD65F8
+- **Rama:** `alumno/cristian-mejia-9BAD`
+- **Fecha:** 2026-04-05
+
+### Resumen de implementación - 100 Retos Django:
+
+**✅ Bloque A - Modelos (1-10):**
+- Campo `stock` y `disponible` en Pelicula
+- Campo `dni` único con validación de longitud (8 caracteres)
+- Campo `slug` autogenerado desde título
+- Campo `estado` (pendiente/pagado/anulado) en Alquiler
+- Campo `fecha_pago` en Alquiler
+- Modelo `MetodoPago`
+- Campo `duracion_minutos` y `pais_origen` en Pelicula
+- Validación fecha_devolucion >= fecha_alquiler
+- UniqueConstraint para alquiler único por día
+
+**✅ Bloque B - ORM Avanzado (11-20):**
+- Top 10 películas más alquiladas (annotate Count)
+- Ingreso total por categoría (values annotate Sum)
+- Clientes sin alquileres (annotate filtro)
+- Ticket promedio (Avg)
+- Alquileres vencidos (fecha_alquiler__lt)
+- select_related en listados
+
+**✅ Bloque C - Formularios (21-30):**
+- Validación año no mayor al actual
+- Validación título no vacío tras strip()
+- Validación precio mínimo configurable
+- Errores globales en formularios
+- help_text en todos los formularios
+- Formulario búsqueda avanzada de alquileres
+- Formulario cobro masivo
+- Importar clientes desde CSV
+- Actualizar precios por categoría
+
+**✅ Bloque D - Vistas CBV (31-40):**
+- CRUD completo con CBV
+- Mixin LoginRequiredMixinCustom
+- Mixin PagingOrderingMixin
+- DetailView cliente con historial
+- DetailView película con métricas
+- FormView simulación con resumen
+- TemplateView Dashboard con KPIs
+- Borrado lógico (is_active)
+- Restaurar registros borrados
+- Cerrar caja diaria
+
+**✅ Bloque E - URLs y UX (41-50):**
+- Espacios de nombres (app_name)
+- URLconf RESTful
+- Filtros en querystring
+- Mensajes success/error
+
+**✅ Bloque F - Admin (51-60):**
+- list_display con campos calculados
+- list_filter, search_fields
+- Acciones masivas
+- InlineModelAdmin
+- readonly_fields según estado
+- autocomplete_fields
+
+**✅ Bloque G - Seguridad (61-70):**
+- LoginRequiredMixin en todas las vistas
+- Cookies seguras (CSRF_COOKIE_SECURE, SESSION_COOKIE_SECURE)
+- XSS y content type protection
+
+**✅ Bloque H - Señales y Transacciones (71-80):**
+- transaction.atomic para stock
+- Revertir stock al anular
+- Auditoría de eventos
+
+**✅ Bloque I - Testing (81-90):**
+- Tests de modelos
+- Tests de formularios
+- Tests de vistas
+- Tests de integración
+- Tests de optimización ORM
+
+**🔄 Bloque J - Gestión (91-100):**
+- seed_data (pendiente)
+- backup SQLite (pendiente)
