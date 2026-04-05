@@ -117,7 +117,7 @@ class CategoriaCreateView(LoginRequiredMixinCustom, CreateView):
     model = Categoria
     form_class = CategoriaForm
     template_name = "tienda/categoria_form.html"
-    success_url = reverse_lazy("categoria_list")
+    success_url = reverse_lazy("tienda:categoria_list")
 
     def form_valid(self, form):
         messages.success(self.request, "Categoría creada exitosamente.")
@@ -135,7 +135,7 @@ class CategoriaUpdateView(LoginRequiredMixinCustom, UpdateView):
     model = Categoria
     form_class = CategoriaForm
     template_name = "tienda/categoria_form.html"
-    success_url = reverse_lazy("categoria_list")
+    success_url = reverse_lazy("tienda:categoria_list")
 
     def form_valid(self, form):
         messages.success(self.request, "Categoría actualizada exitosamente.")
@@ -151,7 +151,7 @@ class CategoriaDeleteView(LoginRequiredMixinCustom, DeleteView):
     """Eliminar categoría"""
     model = Categoria
     template_name = "tienda/categoria_confirm_delete.html"
-    success_url = reverse_lazy("categoria_list")
+    success_url = reverse_lazy("tienda:categoria_list")
 
     def delete(self, request, *args, **kwargs):
         obj = self.get_object()
@@ -188,7 +188,7 @@ class ClienteCreateView(LoginRequiredMixinCustom, CreateView):
     model = Cliente
     form_class = ClienteForm
     template_name = "tienda/cliente_form.html"
-    success_url = reverse_lazy("cliente_list")
+    success_url = reverse_lazy("tienda:cliente_list")
 
 
 class ClienteUpdateView(LoginRequiredMixinCustom, UpdateView):
@@ -196,14 +196,14 @@ class ClienteUpdateView(LoginRequiredMixinCustom, UpdateView):
     model = Cliente
     form_class = ClienteForm
     template_name = "tienda/cliente_form.html"
-    success_url = reverse_lazy("cliente_list")
+    success_url = reverse_lazy("tienda:cliente_list")
 
 
 class ClienteDeleteView(LoginRequiredMixinCustom, DeleteView):
     """Reto 38: Borrado lógico de cliente"""
     model = Cliente
     template_name = "tienda/cliente_confirm_delete.html"
-    success_url = reverse_lazy("cliente_list")
+    success_url = reverse_lazy("tienda:cliente_list")
 
     def delete(self, request, *args, **kwargs):
         obj = self.get_object()
@@ -252,7 +252,7 @@ class PeliculaCreateView(LoginRequiredMixinCustom, CreateView):
     model = Pelicula
     form_class = PeliculaForm
     template_name = "tienda/pelicula_form.html"
-    success_url = reverse_lazy("pelicula_list")
+    success_url = reverse_lazy("tienda:pelicula_list")
 
 
 class PeliculaUpdateView(LoginRequiredMixinCustom, UpdateView):
@@ -260,14 +260,14 @@ class PeliculaUpdateView(LoginRequiredMixinCustom, UpdateView):
     model = Pelicula
     form_class = PeliculaForm
     template_name = "tienda/pelicula_form.html"
-    success_url = reverse_lazy("pelicula_list")
+    success_url = reverse_lazy("tienda:pelicula_list")
 
 
 class PeliculaDeleteView(LoginRequiredMixinCustom, DeleteView):
     """Reto 38: Borrado lógico de película"""
     model = Pelicula
     template_name = "tienda/pelicula_confirm_delete.html"
-    success_url = reverse_lazy("pelicula_list")
+    success_url = reverse_lazy("tienda:pelicula_list")
 
     def delete(self, request, *args, **kwargs):
         obj = self.get_object()
@@ -294,7 +294,7 @@ class AlquilerCreateView(LoginRequiredMixinCustom, CreateView):
     model = Alquiler
     form_class = AlquilerCreateForm
     template_name = "tienda/alquiler_form.html"
-    success_url = reverse_lazy("alquiler_list")
+    success_url = reverse_lazy("tienda:alquiler_list")
 
     def form_valid(self, form):
         try:
