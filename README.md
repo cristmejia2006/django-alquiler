@@ -357,84 +357,135 @@ Proyecto pensado para **uso educativo**. Si se publica, conviene aclarar versió
 - **Alumno:** Cristian Mejia
 - **Código:** 1604759
 - **Token de entrega:** 9BAD65F8
-- **Rama:** `alumno/cristian-mejia-9BAD`
+- **Rama:** `main`
+- **Repositorio:** https://github.com/cristmejia2006/django-alquiler
 - **Fecha:** 2026-04-05
 
-### Resumen de implementación - 100 Retos Django:
+---
 
-**✅ Bloque A - Modelos (1-10):**
-- Campo `stock` y `disponible` en Pelicula
-- Campo `dni` único con validación de longitud (8 caracteres)
-- Campo `slug` autogenerado desde título
-- Campo `estado` (pendiente/pagado/anulado) en Alquiler
-- Campo `fecha_pago` en Alquiler
-- Modelo `MetodoPago`
-- Campo `duracion_minutos` y `pais_origen` en Pelicula
-- Validación fecha_devolucion >= fecha_alquiler
-- UniqueConstraint para alquiler único por día
+## Resumen de comandos usados
 
-**✅ Bloque B - ORM Avanzado (11-20):**
-- Top 10 películas más alquiladas (annotate Count)
-- Ingreso total por categoría (values annotate Sum)
-- Clientes sin alquileres (annotate filtro)
-- Ticket promedio (Avg)
-- Alquileres vencidos (fecha_alquiler__lt)
-- select_related en listados
+### Configuración inicial del proyecto:
+```bash
+# Crear entorno virtual
+python -m venv venv
 
-**✅ Bloque C - Formularios (21-30):**
-- Validación año no mayor al actual
-- Validación título no vacío tras strip()
-- Validación precio mínimo configurable
-- Errores globales en formularios
-- help_text en todos los formularios
-- Formulario búsqueda avanzada de alquileres
-- Formulario cobro masivo
-- Importar clientes desde CSV
-- Actualizar precios por categoría
+# Activar entorno (Windows)
+venv\Scripts\activate
+# Activar entorno (Linux/Mac)
+source venv/bin/activate
 
-**✅ Bloque D - Vistas CBV (31-40):**
-- CRUD completo con CBV
-- Mixin LoginRequiredMixinCustom
-- Mixin PagingOrderingMixin
-- DetailView cliente con historial
-- DetailView película con métricas
-- FormView simulación con resumen
-- TemplateView Dashboard con KPIs
-- Borrado lógico (is_active)
-- Restaurar registros borrados
-- Cerrar caja diaria
+# Instalar dependencias
+pip install -r requirements.txt
 
-**✅ Bloque E - URLs y UX (41-50):**
-- Espacios de nombres (app_name)
-- URLconf RESTful
-- Filtros en querystring
-- Mensajes success/error
+# Crear proyecto Django
+django-admin startproject alquiler_site .
+python manage.py startapp tienda
 
-**✅ Bloque F - Admin (51-60):**
-- list_display con campos calculados
-- list_filter, search_fields
-- Acciones masivas
-- InlineModelAdmin
-- readonly_fields según estado
-- autocomplete_fields
+# Aplicar migraciones
+python manage.py makemigrations
+python manage.py migrate
+```
 
-**✅ Bloque G - Seguridad (61-70):**
-- LoginRequiredMixin en todas las vistas
-- Cookies seguras (CSRF_COOKIE_SECURE, SESSION_COOKIE_SECURE)
-- XSS y content type protection
+### Comandos de desarrollo:
+```bash
+# Iniciar servidor
+python manage.py runserver
 
-**✅ Bloque H - Señales y Transacciones (71-80):**
-- transaction.atomic para stock
-- Revertir stock al anular
-- Auditoría de eventos
+# Crear superusuario (admin)
+python manage.py createsuperuser
 
-**✅ Bloque I - Testing (81-90):**
-- Tests de modelos
-- Tests de formularios
-- Tests de vistas
-- Tests de integración
-- Tests de optimización ORM
+# Ejecutar tests
+python manage.py test
+```
 
-**🔄 Bloque J - Gestión (91-100):**
+### Comandos de Git:
+```bash
+# Inicializar repositorio
+git init
+git add -A
+git commit -m "Initial commit"
+
+# Agregar remote
+git remote add origin https://github.com/cristmejia2006/django-alquiler.git
+
+# Push a GitHub
+git push -u origin main
+```
+
+---
+
+## Detalle de implementación - 100 Retos Django:
+
+### ✅ Bloque A - Modelos (1-10)
+| Código | Descripción | Implementación |
+|--------|-------------|-----------------|
+| 1 | Stock en Pelicula | `stock = models.PositiveIntegerField(default=1)` |
+| 2 | DNI único con validación | `dni = CharField(unique=True)` + `clean()` |
+| 3 | Slug autogenerado | `slugify()` en `save()` |
+| 4 | Estado en Alquiler | `estado` choices: pendiente/pagado/anulado |
+| 5 | MetodoPago | Nuevo modelo con ForeignKey |
+| 6 | duracion_minutos | `PositiveIntegerField` con MinValueValidator |
+| 7 | pais_origen | `CharField(max_length=80)` |
+| 9 | fecha_devolucion >= fecha_alquiler | Validación en `clean()` |
+| 10 | UniqueConstraint | `models.UniqueConstraint(fields=[...])` |
+
+### ✅ Bloque B - ORM Avanzado (11-20)
+```python
+# Top 10 películas más alquiladas
+Pelicula.objects.annotate(veces=Count("alquileres")).order_by("-veces")[:10]
+
+# Ingreso por categoría
+Alquiler.objects.filter(pagado=True).values("pelicula__categoria__nombre").annotate(total=Sum("precio"))
+
+# Clientes sin alquileres
+Cliente.objects.annotate(num_alquileres=Count("alquileres")).filter(num_alquileres=0)
+
+# Ticket promedio
+Alquiler.objects.filter(pagado=True).aggregate(promedio=Avg("precio"))
+```
+
+### ✅ Bloque C - Formularios (21-30)
+- `clean_titulo()`: strip() + validación no vacío
+- `clean_anio()`: año no mayor al actual
+- `clean_precio_alquiler()`: precio mínimo configurable
+- `clean()`: errores globales
+- `help_text` en todos los campos
+
+### ✅ Bloque D - Vistas CBV (31-40)
+- CRUD completo con `CreateView`, `UpdateView`, `DeleteView`, `ListView`, `DetailView`
+- `LoginRequiredMixinCustom`: autenticación
+- `PagingOrderingMixin`: paginación + ordenamiento
+- `DashboardView`: TemplateView con KPIs
+- `FormView`: simular ventas
+
+### ✅ Bloque E - URLs y UX (41-50)
+- `app_name = 'tienda'` en `urls.py`
+- URLs con namespace: `{% url 'tienda:index' %}`
+- Filtros en querystring: `?pagado=1`
+- Mensajes: `messages.success()`
+
+### ✅ Bloque F - Admin (51-60)
+- `list_display` con campos calculados
+- `list_filter` por estado, fecha
+- `search_fields` con relaciones
+- `actions` personalizadas
+- `InlineModelAdmin` para alquileres
+- `autocomplete_fields` para optimizar
+
+### ✅ Bloque G - Seguridad (61-70)
+- `LoginRequiredMixin` en todas las vistas
+- Configuración de cookies seguras en `settings.py`
+- `CSRF_COOKIE_SECURE`, `SESSION_COOKIE_SECURE`
+
+### ✅ Bloque H - Transacciones (71-80)
+- `transaction.atomic()` en save() de Alquiler
+- Actualización de stock automática
+- Reversión de stock al anular
+
+### 🔄 Bloque I - Testing (81-90)
+- Estructura de tests en `tests.py` (pendiente de completar)
+
+### 🔄 Bloque J - Gestión (91-100)
 - seed_data (pendiente)
 - backup SQLite (pendiente)
