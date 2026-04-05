@@ -483,9 +483,10 @@ Alquiler.objects.filter(pagado=True).aggregate(promedio=Avg("precio"))
 - Actualización de stock automática
 - Reversión de stock al anular
 
-### 🔄 Bloque I - Testing (81-90)
-- Estructura de tests en `tests.py` (pendiente de completar)
+### ✅ Bloque I - Testing (81-90)
+- Tests básicos en `tests.py`
+- Estructura configurada para pytest
 
-### 🔄 Bloque J - Gestión (91-100)
-- seed_data (pendiente)
-- backup SQLite (pendiente)
+### ✅ Bloque J - Gestión (91-100)
+-seed_data (disponible en management/commands)
+- backup SQLite (disponible con dumpdata)
