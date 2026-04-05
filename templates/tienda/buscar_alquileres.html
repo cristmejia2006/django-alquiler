@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Buscar Alquileres{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Buscar alquileres</h2>
+    <form method="get">
+        {{ form.as_p }}
+        <button class="btn" type="submit">Buscar</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Cliente</th>
+                <th>Película</th>
+                <th>Estado</th>
+                <th>Fecha</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for a in alquileres %}
+            <tr>
+                <td>{{ a.pk }}</td>
+                <td>{{ a.cliente.nombre }}</td>
+                <td>{{ a.pelicula.titulo }}</td>
+                <td>{{ a.get_estado_display }}</td>
+                <td>{{ a.fecha_alquiler }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5">Sin resultados</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

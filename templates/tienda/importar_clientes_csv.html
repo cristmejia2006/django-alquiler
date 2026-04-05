@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Importar Clientes CSV{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Importar clientes desde CSV</h2>
+    <form method="post" enctype="multipart/form-data">{% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn" type="submit">Importar</button>
+    </form>
+
+    {% if mensajes %}
+        <h3>Mensajes</h3>
+        <ul>
+            {% for m in mensajes %}
+            <li>{{ m }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</div>
+{% endblock %}

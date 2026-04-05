@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Cobro Masivo{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Cobro masivo de alquileres</h2>
+    <form method="post"> {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn" type="submit">Procesar</button>
+    </form>
+
+    {% if resultado %}
+        <h3>Resultado</h3>
+        <ul>
+            {% for msg in resultado %}
+            <li>{{ msg }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load soles %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Dashboard</h2>
+    <p>Total clientes activos: {{ total_clientes }}</p>
+    <p>Total películas activas: {{ total_peliculas }}</p>
+    <p>Alquileres pendientes: {{ alquileres_pendientes }}</p>
+    <p>Ingresos totales: {{ ingresos|soles }}</p>
+    <p>Caja de hoy: {% if caja_actual %}{{ caja_actual.fecha }} - {{ caja_actual.cerrada|yesno:"Cerrada,Abierta" }}{% else %}No existe{% endif %}</p>
+
+    <form method="post" action="{% url 'tienda:cerrar_caja' %}">{% csrf_token %}
+        <button class="btn" type="submit">Cerrar caja hoy</button>
+    </form>
+    <form method="post" action="{% url 'tienda:abrir_caja' %}">{% csrf_token %}
+        <button class="btn secondary" type="submit">Abrir caja hoy</button>
+    </form>
+</div>
+{% endblock %}

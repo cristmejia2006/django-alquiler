@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Resumen Simulación{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Resumen Simulación</h2>
+    <p>{{ mensaje }}</p>
+    <p>Ventas creadas: {{ ventas_creadas }}</p>
+    <a class="btn" href="{% url 'tienda:ventas_list' %}">Ver ventas</a>
+</div>
+{% endblock %}

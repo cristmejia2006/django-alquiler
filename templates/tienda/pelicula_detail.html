@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Detalle Película{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Película: {{ pelicula.titulo }}</h2>
+    <p>Año: {{ pelicula.anio }}</p>
+    <p>Categoría: {{ pelicula.categoria.nombre }}</p>
+    <p>Precio: {{ pelicula.precio_alquiler|soles }}</p>
+    <p>Disponibilidad: {{ pelicula.disponible|yesno:"Sí,No" }}</p>
+    <p>Veces alquilada: {{ veces_alquilada }}</p>
+    <p>Clientes distintos: {{ clientes_distintos }}</p>
+</div>
+{% endblock %}

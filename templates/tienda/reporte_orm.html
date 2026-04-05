@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% load soles %}
+
+{% block title %}Reporte ORM{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h2>Reporte ORM avanzado</h2>
+  <p><a class="btn" href="{% url 'tienda:ventas_list' %}">Volver a Ventas</a></p>
+
+  <h3>1) Top 10 películas más alquiladas</h3>
+  <ul>
+    {% for p in top_peliculas %}
+      <li>{{ p.titulo }} ({{ p.anio }}) – {{ p.veces }} veces</li>
+    {% empty %}
+      <li>No hay datos</li>
+    {% endfor %}
+  </ul>
+
+  <h3>2) Ingreso total por categoría</h3>
+  <ul>
+    {% for item in ingreso_por_categoria %}
+      <li>{{ item.pelicula__categoria__nombre }}: {{ item.total_categoria|soles }}</li>
+    {% empty %}
+      <li>No hay datos</li>
+    {% endfor %}
+  </ul>
+
+  <h3>3) Clientes sin alquileres</h3>
+  <ul>
+    {% for c in clientes_sin_alquileres %}
+      <li>{{ c.nombre }} - {{ c.dni }}</li>
+    {% empty %}
+      <li>No hay clientes sin alquileres</li>
+    {% endfor %}
+  </ul>
+
+  <h3>4) Ticket promedio ventas pagadas</h3>
+  <p>{{ ticket_promedio|default:0|soles }}</p>
+
+  <h3>5) Alquileres vencidos (pendientes con fecha pasada)</h3>
+  <ul>
+    {% for a in alquileres_vencidos %}
+      <li>{{ a.cliente.nombre }} – {{ a.pelicula.titulo }} – {{ a.fecha_alquiler }}</li>
+    {% empty %}
+      <li>No hay alquileres vencidos</li>
+    {% endfor %}
+  </ul>
+
+  <h3>6) Ranking mensual de clientes por gasto</h3>
+  <ol>
+    {% for r in ranking_mensual %}
+      <li>{{ r.cliente__nombre }}: {{ r.total_gasto|soles }}</li>
+    {% empty %}
+      <li>No hay datos del mes</li>
+    {% endfor %}
+  </ol>
+
+  <h3>7) Ventas por día</h3>
+  <form method="get" style="margin-bottom: 12px;">
+    <label>Desde: <input type="date" name="desde" value="{{ desde }}"></label>
+    <label>Hasta: <input type="date" name="hasta" value="{{ hasta }}"></label>
+    <button class="btn" type="submit">Ejecutar</button>
+  </form>
+
+  <ul>
+    {% for v in ventas_por_dia %}
+      <li>{{ v.fecha_alquiler }} - {{ v.total_dia|soles }}</li>
+    {% empty %}
+      <li>No hay rango o no hay ventas</li>
+    {% endfor %}
+  </ul>
+
+  <h3>8) Películas con filtros combinables</h3>
+  <form method="get" style="margin-bottom: 12px;">
+    <input type="number" name="anio" placeholder="Año" value="{{ anio }}">
+    <select name="categoria">
+      <option value="">Todas</option>
+      {% for c in categorias %}
+      <option value="{{ c.pk }}" {% if categoria == c.pk|stringformat:'s' %}selected{% endif %}>{{ c.nombre }}</option>
+      {% endfor %}
+    </select>
+    <input type="number" step="0.01" name="precio_min" placeholder="Precio min" value="{{ precio_min }}">
+    <input type="number" step="0.01" name="precio_max" placeholder="Precio max" value="{{ precio_max }}">
+    <button class="btn" type="submit">Filtrar</button>
+  </form>
+  <ul>
+    {% for p in peliculas_filtro %}
+      <li>{{ p.titulo }} - {{ p.categoria.nombre }} - {{ p.precio_alquiler|soles }}</li>
+    {% empty %}
+      <li>No hay películas con el filtro</li>
+    {% endfor %}
+  </ul>
+
+  <h3>9) Consultas optimizadas vs no optimizadas</h3>
+  <p>En la vista de arriba usamos <code>select_related('categoria')</code> + <code>prefetch_related('alquileres')</code> para reducir llamadas SQL al iterar.</p>
+
+  <h3>10) Opciones extra</h3>
+  <p>Para ver la diferencia de N+1 puedes comparar las consultas en shell con:</p>
+<pre>
+for p in Pelicula.objects.all():
+    print(p.categoria.nombre)
+
+for p in Pelicula.objects.select_related('categoria').all():
+    print(p.categoria.nombre)
+</pre>
+  <p>Películas en memoria con <code>select_related</code> y <code>prefetch_related</code>:</p>
+  <ul>
+    {% for p in peliculas_optim %}
+      <li>{{ p.titulo }} ({{ p.categoria.nombre }}) - {{ p.alquileres.count }} alquileres</li>
+    {% empty %}
+      <li>No hay registros</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

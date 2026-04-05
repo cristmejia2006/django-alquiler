@@ -7,13 +7,24 @@
     <div class="card">
         <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
             <h2 style="margin: 0">Ventas</h2>
-            <a class="btn secondary" href="{% url 'ventas_simular' %}">Simular ventas</a>
+            <a class="btn secondary" href="{% url 'tienda:ventas_simular' %}">Simular ventas</a>
         </div>
 
         <div style="margin-top: 12px">
-                <p style="margin: 0 0 12px 0">
-                    <b>Ingresos totales:</b> {{ total_ingresos|soles }}
-                </p>
+            <form method="get" style="margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                <label for="categoria">Filtrar por categoría:</label>
+                <select name="categoria" id="categoria">
+                    <option value="">Todas</option>
+                    {% for categoria in categorias %}
+                        <option value="{{ categoria.pk }}" {% if categoria_seleccionada == categoria.pk|stringformat:"s" %}selected{% endif %}>{{ categoria.nombre }}</option>
+                    {% endfor %}
+                </select>
+                <button class="btn" type="submit">Filtrar</button>
+            </form>
+
+            <p style="margin: 0 0 12px 0">
+                <b>Ingresos totales:</b> {{ total_ingresos|soles }}
+            </p>
 
             <table>
                 <thead>

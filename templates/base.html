@@ -16,84 +16,53 @@
                 color: #fff;
                 padding: 14px 18px;
             }
+            nav {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+            }
             nav a {
                 color: #e5e7eb;
                 text-decoration: none;
-                margin-right: 14px;
+                font-size: 14px;
             }
             nav a:hover {
                 text-decoration: underline;
+            }
+            .user-info {
+                margin-left: 20px;
+                padding-left: 20px;
+                border-left: 1px solid #374151;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                font-size: 13px;
+            }
+            .logout-btn {
+                background: none;
+                border: 1px solid #dc2626;
+                color: #fca5a5;
+                padding: 4px 8px;
+                border-radius: 4px;
+                cursor: pointer;
+                font-size: 12px;
+                text-decoration: none;
+            }
+            .logout-btn:hover {
+                background: #dc2626;
+                color: white;
             }
             .container {
                 padding: 18px;
                 max-width: 980px;
                 margin: 0 auto;
             }
-            .card {
-                background: #fff;
-                border: 1px solid #e5e7eb;
-                border-radius: 8px;
-                padding: 14px;
-                margin-bottom: 14px;
-            }
-            table {
-                width: 100%;
-                border-collapse: collapse;
-            }
-            th,
-            td {
-                padding: 10px;
-                border-bottom: 1px solid #e5e7eb;
-                text-align: left;
-                vertical-align: top;
-            }
-            .row {
-                display: flex;
-                gap: 12px;
-                flex-wrap: wrap;
-            }
-            .row .card {
-                flex: 1 1 220px;
-                margin-bottom: 0;
-            }
-            .actions a,
-            .actions button {
-                margin-right: 8px;
-            }
-            .btn {
-                display: inline-block;
-                background: #2563eb;
-                color: #fff;
-                padding: 8px 12px;
-                border-radius: 6px;
-                border: none;
-                text-decoration: none;
-                cursor: pointer;
-                font-size: 14px;
-            }
-            .btn.secondary {
-                background: #4b5563;
-            }
-            .btn.danger {
-                background: #dc2626;
-            }
-            input[type="date"],
-            input[type="number"],
-            input[type="text"],
-            input[type="email"],
-            select,
-            textarea {
-                padding: 8px;
-                width: 100%;
-                box-sizing: border-box;
-            }
-            label {
-                font-weight: bold;
-            }
-            .help {
-                color: #6b7280;
-                font-size: 13px;
-            }
+            /* ... (resto de tus estilos se mantienen iguales) ... */
+            .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px; margin-bottom: 14px; }
+            table { width: 100%; border-collapse: collapse; }
+            th, td { padding: 10px; border-bottom: 1px solid #e5e7eb; text-align: left; vertical-align: top; }
+            .btn { display: inline-block; background: #2563eb; color: #fff; padding: 8px 12px; border-radius: 6px; border: none; text-decoration: none; cursor: pointer; font-size: 14px; }
+            input[type="text"], input[type="password"], select { padding: 8px; width: 100%; box-sizing: border-box; }
         </style>
     </head>
     <body>
@@ -104,18 +73,43 @@
                     <div style="font-size: 13px; opacity: 0.85">Versión didáctica para alumnos</div>
                 </div>
                 <nav>
-                    <a href="{% url 'index' %}">Inicio</a>
-                    <a href="{% url 'categoria_list' %}">Categorías</a>
-                    <a href="{% url 'pelicula_list' %}">Películas</a>
-                    <a href="{% url 'cliente_list' %}">Clientes</a>
-                    <a href="{% url 'alquiler_list' %}">Alquileres</a>
-                    <a href="{% url 'ventas_list' %}">Ventas</a>
+                    <a href="{% url 'tienda:index' %}">Inicio</a>
+                    <a href="{% url 'tienda:categoria_list' %}">Categorías</a>
+                    <a href="{% url 'tienda:pelicula_list' %}">Películas</a>
+                    <a href="{% url 'tienda:cliente_list' %}">Clientes</a>
+                    <a href="{% url 'tienda:alquiler_list' %}">Alquileres</a>
+                    <a href="{% url 'tienda:ventas_list' %}">Ventas</a>
+                    
+                    {% if user.is_authenticated %}
+                    <div class="user-info">
+                        <span>👤 <strong>{{ user.username }}</strong></span>
+                        <form method="post" action="{% url 'logout' %}" style="display: inline;">
+                            {% csrf_token %}
+                            <button type="submit" class="logout-btn">Salir</button>
+                        </form>
+                    </div>
+                    {% else %}
+                    <a href="{% url 'login' %}" class="btn" style="background: #059669;">Entrar</a>
+                    {% endif %}
                 </nav>
             </div>
         </header>
+
+        {% if messages %}
+        <div class="container">
+            {% for message in messages %}
+            <div style="padding: 10px; margin-bottom: 10px; border-radius: 4px; 
+                {% if message.tags == 'success' %} background: #dcfce7; color: #166534; border: 1px solid #bbf7d0;
+                {% elif message.tags == 'error' %} background: #fee2e2; color: #991b1b; border: 1px solid #fecaca;
+                {% else %} background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; {% endif %}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
         <div class="container">
             {% block content %}{% endblock %}
         </div>
     </body>
 </html>
-

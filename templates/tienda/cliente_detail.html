@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Detalle Cliente{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Cliente: {{ cliente.nombre }}</h2>
+    <p>DNI: {{ cliente.dni }}</p>
+    <p>Email: {{ cliente.email }}</p>
+    <p>Teléfono: {{ cliente.telefono }}</p>
+    <p>Estado: {{ cliente.is_active|yesno:"Activo,Inactivo" }}</p>
+
+    <h3>Historial de alquileres</h3>
+    <table><thead><tr><th>Película</th><th>Fecha</th><th>Estado</th></tr></thead><tbody>
+    {% for a in historial_alquileres %}
+      <tr>
+        <td>{{ a.pelicula.titulo }}</td>
+        <td>{{ a.fecha_alquiler }}</td>
+        <td>{{ a.get_estado_display }}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="3">No hay alquileres</td></tr>
+    {% endfor %}
+    </tbody></table>
+</div>
+{% endblock %}

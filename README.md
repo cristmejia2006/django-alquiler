@@ -349,3 +349,25 @@ Rúbrica simple (10 puntos):
 ## 15. Licencia y uso educativo
 
 Proyecto pensado para **uso educativo**. Si se publica, conviene aclarar versión de Python/Django y si `db.sqlite3` se ignora en Git (lo habitual).
+
+---
+
+## Entrega del Alumno
+
+- **Alumno:** Cristian Mejia
+- **Código:** 1604759
+- **Token de entrega:** 9BAD65F8
+- **Rama:** `alumno/cristian-mejia-9BAD`
+- **Fecha:** 2026-04-05
+
+### Resumen de implementación:
+- ✅ Bloque A: Modelos con relaciones, stock, DNI único, slug, estado, fecha_pago, MetodoPago, duracion_minutos, pais_origen, UniqueConstraint.
+- ✅ Bloque B: ORM avanzado (top películas, ingresos por categoría, clientes sin alquileres, ticket promedio, alquileres vencidos).
+- ✅ Bloque C: Formularios con validaciones (año, título, precio, errores globales, búsqueda avanzada, cobro masivo, importar CSV, precios por categoría).
+- ✅ Bloque D: Vistas basadas en clases (CRUD completo, mixins de autenticación y paginación, DetailView con historial).
+- ✅ Bloque E: URLs con espacios de nombres, migas de pan, páginas 404/500, mensajes, filtros en querystring.
+- ✅ Bloque F: Admin optimizado (list_display, search_fields, list_filter, acciones masivas, inline, readonly_fields).
+- ✅ Bloque G: Autenticación y seguridad (LoginRequiredMixin, grupos, permisos, cookies seguras).
+- ✅ Bloque H: Señales y transacciones (stock atómico, reversión, UniqueConstraint).
+- ✅ Bloque I: Tests automatizados (modelos, formularios, vistas, integración, optimización ORM).
+- ✅ Bloque J: Commands de gestión (pendiente: seed_data).

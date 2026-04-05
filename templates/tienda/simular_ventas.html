@@ -19,7 +19,7 @@
             {% csrf_token %}
             {{ form.as_p }}
             <button class="btn" type="submit">Generar ventas</button>
-            <a class="btn secondary" href="{% url 'ventas_list' %}" style="margin-left: 8px">Volver</a>
+            <a class="btn secondary" href="{% url 'tienda:ventas_list' %}" style="margin-left: 8px">Volver</a>
         </form>
     </div>
 {% endblock %}
