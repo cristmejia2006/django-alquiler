@@ -83,13 +83,13 @@
                     {% if user.is_authenticated %}
                     <div class="user-info">
                         <span>👤 <strong>{{ user.username }}</strong></span>
-                        <form method="post" action="{% url 'logout' %}" style="display: inline;">
+                        <form method="post" action="{% url 'auth:logout' %}" style="display: inline;">
                             {% csrf_token %}
                             <button type="submit" class="logout-btn">Salir</button>
                         </form>
                     </div>
                     {% else %}
-                    <a href="{% url 'login' %}" class="btn" style="background: #059669;">Entrar</a>
+                    <a href="{% url 'auth:login' %}" class="btn" style="background: #059669;">Entrar</a>
                     {% endif %}
                 </nav>
             </div>
